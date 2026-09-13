@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Parallel Vectors - Software a medida y experiencias digitales para hacer crecer tu negocio."
+    />
+    <title>Parallel Vectors</title>
+    <script>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('pv-theme');
+        } catch {}
+        document.documentElement.dataset.theme =
+          theme === 'dark' || theme === 'light'
+            ? theme
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="./app.js" defer></script>
+    <noscript
+      ><style>
+        .pv-menu-toggle {
+          display: none;
+        }
+        @media (max-width: 760px) {
+          .pv-nav-links {
+            display: flex;
+            position: static;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            gap: 12px;
+            border: 0;
+          }
+          .pv-nav-links a {
+            font-size: 11px;
+          }
+          .pv-nav {
+            height: auto;
+            min-height: 100px;
+            flex-wrap: wrap;
+            gap: 0;
+          }
+          .pv-orbit-action,
+          .pv-art-hint {
+            display: none;
+          }
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="pv-skip" href="#inicio">Saltar al contenido</a>
+    <div class="pv-intro" aria-hidden="true">
+      <div class="pv-intro-art">
+        <svg viewBox="0 0 400 300" fill="none">
+          <ellipse
+            class="intro-orbit"
+            cx="200"
+            cy="150"
+            rx="173"
+            ry="66"
+            transform="rotate(-35 200 150)"
+          />
+          <path
+            class="intro-bracket"
+            d="M127 96H108V204H127 M273 96H292V204H273"
+          />
+          <path class="intro-vector" d="M154 179L202 122 M198 179L246 122" />
+          <circle class="intro-dot" cx="332" cy="57" r="9" />
+        </svg>
+        <span>PARALLEL <b>VECTORS</b></span>
+        <small>Ideas que entran en órbita.</small>
+      </div>
+    </div>
+    <div class="pv-scroll-progress" aria-hidden="true"></div>
+    <header class="pv-header">
+      <div class="pv-shell pv-nav">
+        <a class="pv-brand" href="#inicio" aria-label="Parallel Vectors">
+          <img
+            src="./img/parallel-vector-logo.png"
+            alt="Parallel Vectors"
+            class="pv-logo"
+            width="160"
+            height="120"
+          />
+          <span class="pv-wordmark">PARALLEL<small>VECTORS</small></span>
+        </a>
+
+        <button
+          class="pv-menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Abrir menú"
+        >
+          Menú <span>＋</span>
+        </button>
+        <nav
+          class="pv-nav-links"
+          id="main-nav"
+          aria-label="Navegación principal"
+        >
+          <a href="#servicios">Servicios</a>
+          <a href="#enfoque">Enfoque</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <button
+          class="pv-theme-toggle"
+          aria-label="Activar modo oscuro"
+          aria-pressed="false"
+          title="Cambiar tema"
+        >
+          <svg
+            class="pv-icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" />
+          </svg>
+          <svg
+            class="pv-icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+        </button>
+        <a href="#contacto" class="pv-nav-cta">
+          Hablemos
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="pv-hero" id="inicio" tabindex="-1">
+        <div class="pv-stars" aria-hidden="true"></div>
+
+        <div class="pv-shell pv-hero-grid">
+          <div class="pv-hero-copy">
+            <span class="pv-eyebrow"
+              ><i class="pv-live-dot"></i> INGENIERÍA CON DIRECCIÓN</span
+            >
+
+            <h1>
+              Ideas en paralelo.<br />
+              Un paso <span>adelante.</span>
+            </h1>
+
+            <p>
+              Diseñamos software y experiencias digitales que conectan ideas,
+              escalan posibilidades y llevan tu negocio hacia adelante.
+            </p>
+
+            <div class="pv-hero-actions">
+              <a href="#contacto" class="pv-primary-button">
+                <span>Construyamos algo</span>
+                <span class="pv-button-arrow">→</span>
+              </a>
+
+              <a href="#servicios" class="pv-secondary-button">
+                Ver servicios
+              </a>
+            </div>
+
+            <div class="pv-hero-meta">
+              <div>
+                <strong>Software</strong>
+                <span>Productos a medida</span>
+              </div>
+              <div>
+                <strong>Crecimiento</strong>
+                <span>Nuevas posibilidades</span>
+              </div>
+              <div>
+                <strong>Confianza</strong>
+                <span>En cada experiencia</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pv-hero-visual">
+            <div class="pv-visual-label">
+              <span>ESTUDIO ORBITAL</span><span>PV — 001</span>
+            </div>
+            <button
+              class="pv-orbital"
+              aria-label="Cambiar configuración de la órbita"
+              aria-describedby="orbit-caption"
+            >
+              <svg
+                class="pv-orbital-svg"
+                viewBox="0 0 600 600"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="metal"
+                    x1="190"
+                    y1="210"
+                    x2="390"
+                    y2="390"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#60768a" />
+                    <stop offset=".45" stop-color="#253340" />
+                    <stop offset="1" stop-color="#0a1521" />
+                  </linearGradient>
+                  <linearGradient
+                    id="orbit"
+                    x1="60"
+                    y1="470"
+                    x2="520"
+                    y2="100"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#1479f5" stop-opacity="0" />
+                    <stop offset=".48" stop-color="#73baff" />
+                    <stop offset="1" stop-color="#1479f5" />
+                  </linearGradient>
+                  <radialGradient id="satellite" cx=".3" cy=".25" r=".8">
+                    <stop stop-color="#8dcaff" />
+                    <stop offset=".45" stop-color="#2689ff" />
+                    <stop offset="1" stop-color="#064fba" />
+                  </radialGradient>
+                </defs>
+                <circle class="pv-guide" cx="300" cy="300" r="233" />
+                <path class="pv-guide" d="M300 38V562 M38 300H562" />
+                <g class="pv-orbit-group">
+                  <ellipse
+                    class="pv-ring pv-ring-back"
+                    cx="300"
+                    cy="300"
+                    rx="273"
+                    ry="112"
+                    transform="rotate(-38 300 300)"
+                  />
+                  <ellipse
+                    class="pv-ring pv-ring-secondary"
+                    cx="300"
+                    cy="300"
+                    rx="222"
+                    ry="148"
+                    transform="rotate(38 300 300)"
+                  />
+                  <g
+                    class="pv-symbol"
+                    stroke="url(#metal)"
+                    stroke-width="23"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M193 223H173V377H193 M407 223H427V377H407" />
+                    <path class="pv-vector-one" d="M233 339L303 256" />
+                    <path class="pv-vector-two" d="M299 339L369 256" />
+                  </g>
+                  <path
+                    class="pv-ring pv-ring-front"
+                    d="M85 430C143 507 426 345 515 170"
+                  />
+                  <circle
+                    class="pv-satellite"
+                    cx="493"
+                    cy="143"
+                    r="17"
+                    fill="url(#satellite)"
+                  />
+                  <circle cx="113" cy="425" r="5" fill="#258cff" />
+                </g>
+              </svg>
+            </button>
+            <div class="pv-visual-footer">
+              <span id="orbit-caption" role="status"
+                >01 / Órbita · Ideas conectadas</span
+              ><span class="pv-coordinate">↗ 23.5°</span>
+            </div>
+          </div>
+        </div>
+        <div class="pv-shell pv-hero-bottom">
+          <a href="#servicios">Desliza para explorar <span>↓</span></a
+          ><span>IDEAS · EXPERIENCIAS · POSIBILIDADES</span>
+        </div>
+      </section>
+
+      <section class="pv-section pv-services" id="servicios">
+        <div class="pv-shell">
+          <div class="pv-section-heading">
+            <span class="pv-eyebrow">WHAT WE BUILD</span>
+            <h2>Tecnología pensada para crecer contigo.</h2>
+            <p>
+              Desde tu primera idea hasta el siguiente gran paso de tu negocio.
+            </p>
+          </div>
+
+          <div class="pv-service-grid">
+            <article class="pv-service-card">
+              <button
+                class="pv-service-art"
+                data-art="code"
+                aria-label="Animar ilustración de software"
+              >
+                <span class="pv-art-code" aria-hidden="true"
+                  >[<i>/</i><i>/</i>]</span
+                ><span class="pv-art-hint">↗ Explorar</span>
+              </button>
+              <h3>Software a medida</h3>
+              <p>
+                Aplicaciones web, herramientas de trabajo y soluciones enfocadas
+                en procesos reales de negocio.
+              </p>
+              <a href="#contacto" class="pv-card-link"
+                >Hablemos de tu producto ↗</a
+              >
+            </article>
+
+            <article class="pv-service-card">
+              <button
+                class="pv-service-art"
+                data-art="growth"
+                aria-label="Animar ilustración de crecimiento"
+              >
+                <span class="pv-art-stack" aria-hidden="true"
+                  ><i></i><i></i><i></i></span
+                ><span class="pv-art-hint">↗ Explorar</span>
+              </button>
+              <h3>Evolución digital</h3>
+              <p>
+                Simplifica el trabajo de tu equipo y abre nuevas posibilidades
+                con herramientas que acompañan el crecimiento de tu negocio.
+              </p>
+              <a href="#enfoque" class="pv-card-link"
+                >Conoce nuestro enfoque ↗</a
+              >
+            </article>
+
+            <article class="pv-service-card">
+              <button
+                class="pv-service-art"
+                data-art="security"
+                aria-label="Animar ilustración de seguridad"
+              >
+                <span class="pv-art-security" aria-hidden="true"
+                  ><i></i><b>✓</b></span
+                ><span class="pv-art-hint">↗ Explorar</span>
+              </button>
+              <h3>Experiencias de confianza</h3>
+              <p>
+                Ofrece a tus clientes experiencias claras y cuidadas, que les
+                permitan dar cada paso con confianza.
+              </p>
+              <a href="#contacto" class="pv-card-link"
+                >Hablemos de tus clientes ↗</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pv-section pv-focus" id="enfoque">
+        <div class="pv-shell pv-focus-grid">
+          <div class="pv-focus-copy">
+            <span class="pv-eyebrow">TU NEGOCIO, EN EL CENTRO</span>
+            <h2>Tu siguiente paso.<br />Nuestra misma dirección.</h2>
+            <p>
+              La tecnología tiene sentido cuando mejora algo para ti. Nos
+              enfocamos en lo que tu equipo necesita y en lo que tus clientes
+              valoran.
+            </p>
+            <a class="pv-secondary-button" href="#contacto"
+              >Cuéntanos tu idea <span>↗</span></a
+            >
+          </div>
+          <div class="pv-benefits">
+            <article class="pv-benefit">
+              <span aria-hidden="true">↗</span>
+              <h3>Más espacio para crecer.</h3>
+              <p>
+                Convierte nuevas oportunidades en experiencias que tu negocio
+                pueda ofrecer.
+              </p>
+            </article>
+            <article class="pv-benefit">
+              <span aria-hidden="true">◎</span>
+              <h3>Menos fricción, más claridad.</h3>
+              <p>
+                Haz que las tareas del día a día sean más sencillas para tu
+                equipo y tus clientes.
+              </p>
+            </article>
+            <article class="pv-benefit">
+              <span aria-hidden="true">↔</span>
+              <h3>Un equipo de tu lado.</h3>
+              <p>
+                Conversaciones directas, objetivos compartidos y acompañamiento
+                para tomar el siguiente paso.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pv-section pv-about" id="nosotros">
+        <div class="pv-shell pv-about-grid">
+          <div>
+            <span class="pv-eyebrow">ABOUT PARALLEL VECTORS</span>
+            <h2>No construimos por construir.</h2>
+          </div>
+
+          <div class="pv-about-copy">
+            <p>
+              Convertimos problemas complejos en sistemas simples de entender,
+              mantener y escalar. Nos interesa que la tecnología tenga una razón
+              clara detrás de cada decisión.
+            </p>
+            <p>
+              Escuchamos a las personas detrás de cada proyecto para crear
+              soluciones útiles, cercanas y alineadas con lo que el negocio
+              necesita.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pv-cta" id="contacto">
+        <div class="pv-shell pv-cta-inner">
+          <div>
+            <span class="pv-eyebrow">START A PROJECT</span>
+            <h2>Construyamos el próximo vector.</h2>
+          </div>
+
+          <a
+            class="pv-primary-button pv-cta-button"
+            href="mailto:contacto@parallelvectors.com"
+          >
+            <span>contacto@parallelvectors.com</span>
+            <span class="pv-button-arrow">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pv-footer">
+      <div class="pv-shell pv-footer-inner">
+        <span>© 2026 Parallel Vectors</span>
+        <span>Ideas in Parallel. Solutions Ahead.</span>
+      </div>
+    </footer>
+    <button
+      class="pv-back-top"
+      aria-label="Volver arriba"
+      title="Volver arriba"
+      hidden
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+    </button>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="m" x1="108" y1="96" x2="292" y2="204" gradientUnits="userSpaceOnUse"><stop stop-color="#101820"/><stop offset=".5" stop-color="#4e6071"/><stop offset="1" stop-color="#101820"/></linearGradient>
+    <linearGradient id="o" x1="60" y1="240" x2="335" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#258cff" stop-opacity="0"/><stop offset=".6" stop-color="#82baff"/><stop offset="1" stop-color="#1479f5"/></linearGradient>
+    <radialGradient id="b" cx=".3" cy=".25" r=".8"><stop stop-color="#79baff"/><stop offset=".5" stop-color="#1680f8"/><stop offset="1" stop-color="#0552c1"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="150" rx="173" ry="66" transform="rotate(-35 200 150)" stroke="url(#o)" stroke-width="2"/>
+  <path d="M127 96H108V204H127 M273 96H292V204H273" stroke="url(#m)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 179L202 122 M198 179L246 122" stroke="url(#m)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="332" cy="57" r="10" fill="url(#b)"/>
+</svg>
